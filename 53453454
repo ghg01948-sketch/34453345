@@ -1,0 +1,96 @@
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+local Window = Library.CreateLib("Smilley", "RJTheme3")
+local player = game.Players.LocalPlayer
+local character = player.Character
+local i = 0
+local ss = Instance.new("Highlight")
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+local SoulsSpawn = workspace:FindFirstChild("SoulsSpawn")
+local Tab = Window:NewTab("Main")
+local pdd = Instance.new("Part")
+pdd.Parent = game:GetChildren()[1]
+pdd.Anchored = true
+pdd.Name = "SStwend"
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+Section:NewSlider("Speed Hack", "Adding Speed To Your Humanoid", 200, 0, function(s) -- 200 (Макс. значение) | 0 (Мин. значение)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+Section:NewButton("Esp Players","Killing for 1 Second (Have BYpass)", function()
+for i , obj in pairs(game.Players:GetChildren()) do
+local p = ss:Clone()
+p.FillColor = Color3.fromRGB(0,0,0)
+p.OutlineColor = Color3.fromRGB(255,255,255)
+p.Parent = obj.Character
+end
+end)
+
+Section:NewButton("Auto Collect Souls","Killing for 1 Second (Have BYpass)", function()
+while wait(0.02) do
+for _, obj in ipairs(SoulsSpawn:GetChildren()) do
+    if obj:IsA("BasePart") and obj.Anchored and obj.Name ~= "Part" and obj.Name ~= "Baseplate" then
+        obj.CFrame = hrp.CFrame
+    end
+end
+end
+end)
+
+
+
+Section:NewToggle("GodMode", "God Mode (Noclip)", function(state)
+    if state then
+        for _, part in pairs(character:GetChildren()) do
+		if part:IsA("Part") or part.Name == "Hitbox" then
+			part.CanTouch = false
+		end
+        end  
+
+    else
+        for _, part in pairs(character:GetChildren()) do
+    if part:IsA("Part") or part.Name == "Hitbox" then
+        part.CanTouch = true
+    end
+end    
+end
+end)
+
+local Tab = Window:NewTab("Locations")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+
+Section:NewButton("Lobby","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-284.413330078125, 3.888650894165039, 186.0909881591797))
+end)
+
+Section:NewButton("Arena","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(1033.9205322265625, 478.182373046875, -1559.71533203125))
+end)
+
+Section:NewButton("Admin Room","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(-122.83240509033203, 4.588649272918701, 856.616943359375))
+end)
+
+local Tab = Window:NewTab("Event Helper")
+
+
+
+local Section = Tab:NewSection("Basic Functions")
+
+
+Section:NewButton("Pesti","Killing for 1 Second (Have BYpass)", function()
+player.Character:PivotTo(CFrame.new(1545.8712158203125, 3.999591588973999, 399.8547058105469))
+end)
+
+
+
+
+
